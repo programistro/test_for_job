@@ -1,3 +1,11 @@
+using HotChocolate;
+
 namespace WebApp.Dtos;
 
-public record AccountDto();
+[GraphQLName("Account")]
+public sealed record AccountDto(
+    int Id,
+    string Currency,
+    decimal Balance,
+    decimal Available,
+    IReadOnlyList<TransactionDto> Transactions);
